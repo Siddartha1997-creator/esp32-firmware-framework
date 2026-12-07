@@ -36,6 +36,13 @@ class ProjectScaffoldTests(unittest.TestCase):
             self.assertIn("board_build.mcu = esp32", config)
             self.assertIn("board_upload.flash_size = 4MB", config)
             self.assertIn("board_build.f_flash = 40000000L", config)
+            self.assertIn("board_build.flash_mode = dio", config)
+            self.assertIn("board_build.partitions = default.csv", config)
+            self.assertIn("upload_speed = 115200", config)
+            self.assertIn("rbegamer/HLK-LD2450", config)
+            self.assertIn("madhephaestus/ESP32Servo", config)
+            self.assertIn("-Isrc", config)
+            self.assertIn("-I../../src", config)
             self.assertNotIn("BOARD_HAS_PSRAM", config)
             self.assertNotIn("ARDUINO_USB_CDC_ON_BOOT", config)
 
@@ -173,7 +180,7 @@ class ProjectScaffoldTests(unittest.TestCase):
             flash_factory(project, "/dev/mock-port", runner=fake_esptool)
 
             self.assertEqual(len(calls), 1)
-            self.assertEqual(calls[0][calls[0].index("--baud") + 1], "460800")
+            self.assertEqual(calls[0][calls[0].index("--baud") + 1], "115200")
 
 
 if __name__ == "__main__":

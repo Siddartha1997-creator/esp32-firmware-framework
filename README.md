@@ -88,11 +88,13 @@ ESP32 Dev Module instead, select PlatformIO's `esp32dev` board ID:
 esp32fw init --board esp32dev
 ```
 
-The ESP32 Dev Module profile uses the classic ESP32 MCU and 4 MB flash settings;
-the default ESP32-S3 profile is unchanged. PlatformIO's `espressif32` platform
-provides the board definitions; other ESP32 boards may be configured by editing
-the generated `platformio.ini`. Board-specific flash and PSRAM settings should
-be checked against your hardware before flashing.
+This profile uses the classic ESP32 MCU, 4 MB flash at 40 MHz in DIO mode,
+115200 upload speed, and the project's HLK-LD2450 and ESP32Servo dependencies.
+Wi-Fi and BLE are provided by the Arduino-ESP32 framework. The default ESP32-S3
+profile is unchanged. PlatformIO's `espressif32` platform provides the board
+definitions; other ESP32 boards may be configured by editing the generated
+`platformio.ini`. Board-specific flash and PSRAM settings should be checked
+against your hardware before flashing.
 
 Edit the generated `platformio.ini` to select a different PlatformIO board,
 flash capacity, flash mode/frequency, partition table, PSRAM settings, build

@@ -52,15 +52,22 @@ platform = espressif32
 board = esp32dev
 framework = arduino
 monitor_speed = 115200
-upload_speed = 460800
+upload_speed = 115200
 
 board_build.mcu = esp32
 board_build.f_cpu = 240000000L
 board_build.f_flash = 40000000L
 board_build.flash_mode = dio
 board_upload.flash_size = 4MB
+board_build.partitions = default.csv
+
+build_flags =
+    -Isrc
+    -I../../src
 
 lib_deps =
+    rbegamer/HLK-LD2450
+    madhephaestus/ESP32Servo
 """
 STARTER_SKETCH = """#include <Arduino.h>
 
