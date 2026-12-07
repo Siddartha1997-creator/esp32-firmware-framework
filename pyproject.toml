@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "esp32-firmware-framework"
+version = "0.1.1"
+description = "Scaffold, build, package, and flash PlatformIO ESP32 Arduino sketches."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = [
+    "esp32",
+    "platformio",
+    "arduino",
+    "firmware",
+    "iot",
+    "embedded",
+    "microcontroller",
+    "esp32-s3",
+    "esp32-c3",
+    "cli",
+    "scaffolding",
+]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Embedded Systems",
+]
+dependencies = [
+    "platformio>=6.1.16",
+    "esptool>=4.7.0",
+    "pyserial>=3.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/Siddartha1997-creator/esp32-firmware-framework"
+Repository = "https://github.com/Siddartha1997-creator/esp32-firmware-framework"
+Documentation = "https://github.com/Siddartha1997-creator/esp32-firmware-framework#readme"
+Issues = "https://github.com/Siddartha1997-creator/esp32-firmware-framework/issues"
+
+[project.scripts]
+esp32fw = "esp32_firmware_framework.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
